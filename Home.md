@@ -175,3 +175,6 @@ los microservicios. Si no es para todos, debe justificarse de forma razonada -> 
 
 - Despliegue en Google cloud por parte del todo los equipos, utilizando Terraform para lanzar y configurar la infraestructura.
 
+## Análisis de esfuerzo
+
+Los documentos de esfuerzos por horas se han subido en la carpeta docs
