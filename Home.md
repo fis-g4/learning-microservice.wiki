@@ -88,7 +88,7 @@ Para más información sobre las rutas existentes, se proporciona la documentaci
 
 ✅ Microservicio básico completamente implementado
 -  El backend debe ser una API REST tal como se ha visto en clase implementando al menos los métodos 
-GET, POST, PUT y DELETE y devolviendo un conjunto de códigos de estado adecuado --> Código fuente de este repositorio
+GET, POST, PUT y DELETE y devolviendo un conjunto de códigos de estado adecuado -> Código fuente de este repositorio
 
 - La API debe tener un mecanismo de autenticación. → Se utilizó JWT para realizar la autenticación.
 
