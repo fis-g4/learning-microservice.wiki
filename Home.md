@@ -145,6 +145,45 @@ En dicho repositorio está el frontend desplegado e integrado con todos los micr
     }
 )
 ```
+O también por ejemplo este endpoint, encargado de enlazar un material a un curso y que así los usuarios que compren dicho curso puedan, pero no se pudo comprobar al 100% ni usarlo en nuestro frontend mockeado debido a la falta de tiempo por los problemas comentados anteriormente:
+```
+router.post(
+    '/:id/course/:courseId/associate',
+    authUser,
+    async (req: Request, res: Response) => {
+        try {
+            let decodedToken: IUser = await getPayloadFromToken(
+                getTokenFromRequest(req) ?? ''
+            )
+            const username: string = decodedToken.username
+            const material = await Material.findById(req.params.id)
+            if (!material) {
+                return res.status(404).json({ error: 'Material not found' })
+            }
+
+            if (material.author !== username) {
+                return res.status(403).json({
+                    error: 'Unauthorized: You are not the author of this material',
+                })
+            }
+
+            const data = {
+                courseId: req.params.courseId,
+                materialId: req.params.id,
+            }
+            await sendMessage(
+                'courses-microservice',
+                'notificationAssociateMaterial',
+                process.env.API_KEY ?? '',
+                JSON.stringify(data)
+            )
+            return res.status(204).send()
+        } catch (error) {
+            return res.status(500).send()
+        }
+    }
+)
+```
 
 - Debe estar desplegado y accesible en la nube -> Accesible desde Google Cloud [PONER LINK]
 
