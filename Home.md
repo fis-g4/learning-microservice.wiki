@@ -186,6 +186,7 @@ router.post(
 ```
 
 O también esta otra función, donde a día 22 de Enero, se preguntó si era de verdad necesária la comunicación para las reviews:
+```
 router.get('/:id', authUser, async (req: Request, res: Response) => {
     try {
         const idParameter = req.params.id
