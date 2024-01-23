@@ -92,13 +92,67 @@ GET, POST, PUT y DELETE y devolviendo un conjunto de códigos de estado adecuado
 
 - La API debe tener un mecanismo de autenticación. → Se utilizó JWT para realizar la autenticación.
 
-- Debe tener un frontend que permita hacer todas las operaciones de la API (este frontend puede ser individual o estar integrado con el resto de frontends). → Se utilizó un [Frontend común] [PONER LINK]
+- Debe tener un frontend que permita hacer todas las operaciones de la API (este frontend puede ser individual o estar integrado con el resto de frontends). → Se utilizó un [Frontend común](https://github.com/fis-g4/frontend)
+
+En dicho repositorio está el frontend desplegado e integrado con todos los microservicios, aunque esa era la idea en un principio. Como se puede ver en el historial de commits, el grupo encargado de cursos y reviews y el grupo encargado de pagos (mayormente la importancia recae en el de cursos), empezaron a intentar desplegar sin éxito el domingo 21 de Enero, aún habiendo compañeros que, en reuniones pasadas con mucha antelación, ya aconsejaron hacer el despliegue cuanto antes para poder integrar el frontend correctamente. Aun con estas advertencias, "hicieron" el despliegue casi definitivo (véase "casi" pues siguieron modificando servicios de backend durante todo el día) con los servicios a usar por nosotros el martes 23 de Enero, a un día de la entrega. Sabiendo esto, y como previsiblemente no iba a estar ni el backend ni el frontend de dicho microservicio a tiempo, el Domingo 21 de Enero, teniendo nosotros el frontend a medio terminar esperando dicho despliegue para comprobar la funcionalidades, decidimos revertir cambios e intentar mostrar nuestra parte de frontend de medio estática, mockeando cursos y parte de funcionalidades de materiales debido a la necesidad que había de los servicios de cursos, en gran parte por las comunicaciones asíncronas que no habían hecho a tiempo. Solo se pudo integrar con el microservicio de usuarios que si desplegaron cuando se dijo que había que desplegar. También cabe destacar que ha habido que mockear cursos, tanto en front como he especificado, también en backend, como se puede ver en este extracto de código por ejemplo, donde era necesario la comunicación con cursos, pero al ellos no tener ni implementado dicho servicio y ni desplegado, tuvimos que mockearlos para que funcionase y poder mostrarlo:
+```router.get(
+    '/course/:courseId',
+    authUser,
+    async (req: Request, res: Response) => {
+        try {
+            const courseId = req.params.courseId
+
+            // Mock course
+            const course = await getCourseById(courseId)
+
+            if (!course) {
+                return res.status(404).json({ error: 'Course not found' })
+            }
+
+            let decodedToken: IUser = await getPayloadFromToken(
+                getTokenFromRequest(req) ?? ''
+            )
+            const username: string = decodedToken.username
+
+            if (
+                !course.access.includes(username) &&
+                course.price !== 0 &&
+                course.creator !== username
+            ) {
+                return res.status(403).json({
+                    error: 'Unauthorized: You are not the authorized to get this course',
+                })
+            }
+
+            const classes = await Class.find({ courseId })
+
+            for (const _class of classes) {
+                const publicUrl: string = _class.file
+                const signedUrl = await generateSignedUrl(
+                    publicUrl,
+                    bucketName,
+                    storage
+                )
+                _class.file = signedUrl.readUrl
+            }
+
+            return res
+                .status(200)
+                .json(classes.map((_class) => _class.toJSON()))
+        } catch (error) {
+            return handleError(res, error)
+        }
+    }
+)
+```
 
 - Debe estar desplegado y accesible en la nube -> Accesible desde Google Cloud [PONER LINK]
 
-- La API que gestione el recurso también debe ser accesible en una dirección bien versionada -> La ruta de la API está bien versionada, especificandose en el hostname (y puerto en caso de ser en local), el texto /v1, indicando que es la primera versión de la API. Para hacer una llamada a un endpoint, habrá que seguir dicha nomenclatura, por ejemplo, /v1/materials/
+Como he especificado antes, aunque este requisito se ha eliminado por el profesor y se ha añadido como extra, tenemos desplegado en Google Cloud nuestro microservicio junto a los demás compañeros, y es accesible desde la web, aunque no se ha podido integrar con el frontend totalmente por los problemas antes mencionados.
 
-- Se debe tener una documentación de todas las operaciones de la API incluyendo las posibles peticiones y las respuestas recibidas -> Nuevamente, referencia a Swagger
+- La API que gestione el recurso también debe ser accesible en una dirección bien versionada -> La ruta de la API está bien versionada, especificándose en el hostname (y puerto en caso de ser en local), el texto /v1, indicando que es la primera versión de la API. Para hacer una llamada a un endpoint, habrá que seguir dicha nomenclatura, por ejemplo, /v1/materials/
+
+- Se debe tener una documentación de todas las operaciones de la API incluyendo las posibles peticiones y las respuestas recibidas -> Nuevamente, referencia a Swagger [PONER LINK]
 
 - Debe tener persistencia utilizando MongoDB u otra base de datos no SQL. -> Se utilizó MongoDB para la persistencia de datos.
 
@@ -129,7 +183,7 @@ GET, POST, PUT y DELETE y devolviendo un conjunto de códigos de estado adecuado
 
 Se han implementado las siguientes características:
 
-- Implementar un frontend con rutas y navegación. 
+- Utilizar algún otro tipo de almacenamiento de datos en cloud como Amazon S3 -> Hemos utilizado Google cloud storage con los buckets
 
 - Usar el patrón materialized view para mantener internamente el estado de otros microservicios.
 
@@ -147,20 +201,19 @@ Se han implementado las siguientes características:
 
 ✅ Al menos 5 de las características del microservicio avanzado implementados, que son (aparte de las mencionadas antes):
 
-- Utilizar algún otro tipo de almacenamiento de datos en cloud como Amazon S3 -> Hemos utilizado Google cloud storage con los buckets
+- Implementar un frontend con rutas y navegación. 
 
 - Implementar mecanismos de gestión de la capacidad como throttling o feature toggles. -> Se ha implementado y se puede ver en los archivos de rutas
 
 ✅ Al menos 3 de las características de la aplicación basada en microservicios avanzada implementados, que son:
 
-- Tener un frontend común que integre los frontends de cada uno de los microservicios. Cada pareja debe 
-ocuparse, al menos, de la parte específica de su microservicio en el frontend común.
+- Implementación de un mecanismo de autenticación homogéneo para todos los microservicios.
 
 - Hacer uso de un API Gateway con funcionalidad avanzada como un mecanismo de throttling o de 
 autenticación. -> Se ha utilizado Google cloud como plataforma de despliegue
 
 - Hacer uso de un sistema de comunicación asíncrono mediante un sistema de cola de mensajes para todos
-los microservicios. Si no es para todos, debe justificarse de forma razonada -> Se ha (hemos) implementado Rabbitmq para la mensajería asincrona, creando otro microservicio para ese fin.
+los microservicios. Si no es para todos, debe justificarse de forma razonada -> Se ha (hemos) implementado Rabbitmq para la mensajería asÍncrona, creando otro microservicio para ese fin.
 
 ### Nivel hasta 10 puntos
 
@@ -171,7 +224,8 @@ los microservicios. Si no es para todos, debe justificarse de forma razonada -> 
 
 ✅ Al menos 4 características de la aplicación basada en microservicios avanzada implementados, que son (aparte de las mencionadas antes):
 
-- Implementación de un mecanismo de autenticación homogéneo para todos los microservicios.
+- Tener un frontend común que integre los frontends de cada uno de los microservicios. Cada pareja debe 
+ocuparse, al menos, de la parte específica de su microservicio en el frontend común.
 
 - Despliegue en Google cloud por parte del todo los equipos, utilizando Terraform para lanzar y configurar la infraestructura.
 
