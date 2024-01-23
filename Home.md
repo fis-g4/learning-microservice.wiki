@@ -185,6 +185,72 @@ router.post(
 )
 ```
 
+O también esta otra función, donde a día 22 de Enero, se preguntó si era de verdad necesária la comunicación para las reviews:
+router.get('/:id', authUser, async (req: Request, res: Response) => {
+    try {
+        const idParameter = req.params.id
+        if (!isValidObjectId(idParameter, res)) {
+            return
+        }
+
+        let decodedToken: IUser = await getPayloadFromToken(
+            getTokenFromRequest(req) ?? ''
+        )
+        const username: string = decodedToken.username
+
+        const materialId = req.params.id
+        const material = await Material.findById(materialId)
+        if (!material) {
+            return res.status(404).json({ error: 'Material not found' })
+        }
+
+        if (
+            material.author === username ||
+            material.price === 0 ||
+            material.purchasers.includes(username)
+        ) {
+            const publicUrl: string = material.file
+
+            const signedUrl = await generateSignedUrl(
+                publicUrl,
+                bucketName,
+                storage
+            )
+            material.file = signedUrl.readUrl
+
+            let materialReview = null
+            await redisClient.exists(materialId).then(async (exists: any) => {
+                if (exists === 1) {
+                    await redisClient.get(materialId).then((reply: any) => {
+                        materialReview = reply
+                    })
+                } else {
+                    const message = JSON.stringify({
+                        materialId,
+                    })
+                    await sendMessage(
+                        'courses-microservice',
+                        'requestMaterialReviews',
+                        process.env.API_KEY ?? '',
+                        message
+                    )
+                }
+            })
+
+            const materialJSON: Record<string, any> = material.toJSON()
+            materialJSON['review'] = materialReview
+            return res.status(200).json(materialJSON)
+        }
+        return res.status(403).json({
+            error: 'Unauthorized: You are not the author of this material or you have not purchased it',
+        })
+    } catch (error) {
+        handleError(res, error)
+    }
+})
+```
+Por lo que, aunque ya se especificará más adelante que se realizó el extra de Vista Materializable, solo se pudo comprobar que funcionaba localmente, simulando la respuesta del microservicio de reviews, pues de manera real no se pudo nunca.
+
 - Debe estar desplegado y accesible en la nube -> Accesible desde Google Cloud [PONER LINK]
 
 Como he especificado antes, aunque este requisito se ha eliminado por el profesor y se ha añadido como extra, tenemos desplegado en Google Cloud nuestro microservicio junto a los demás compañeros, y es accesible desde la web, aunque no se ha podido integrar con el frontend totalmente por los problemas antes mencionados.
