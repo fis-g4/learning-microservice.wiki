@@ -231,7 +231,8 @@ ocuparse, al menos, de la parte específica de su microservicio en el frontend c
 
 ## Análisis de esfuerzo
 
-Los documentos de esfuerzos por horas se han subido en la carpeta docs
+Se uso para el conteo de horas la aplicación TrackingTime, integrada en nuestro equipo de Teams para mayor comodidad. Para dicha aplicación se uso el plan gratuito, y aunque al principio se podían generar gráficas, a fecha de 23 de Enero, parece que se pasó esa funcionalidad de pago. Para resolver este inconveniente, se ha podido compartir esta [URL pública](https://pro.trackingtime.co/doc/?id=733577&token=ah6bdpq1i2xckwfuxrx7awibdvjpyyqr2sgo1kqh60wspv77ugiwbnqrfllfpjmz) que especifica todas las horas y desglose de tareas:
+
 
 ##  Extensión del documento del microservicio con un análisis de límites de capacidad del customer agreement asumiendo que esto no tiene implicaciones en el precio.
 
