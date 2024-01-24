@@ -80,7 +80,8 @@ Se han subido el análisis y justificacion en el repositorio documental
 
 Como se menciono en el anterior apartado de descomposición del microservicio, se ha llevado la siguiente estructura.
 Cada entidad tiene sus rutas asociadas, controlando los errores, y enviando las correspondientes respuestas con los códigos de estados y el contenido apropiado.
-Para más información sobre las rutas existentes, se proporciona la documentación en Swagger [PONER LINK]
+Para más información sobre las rutas existentes, se proporciona la documentación en [Swagger](https://app.swaggerhub.com/apis-docs/mrarjona/learning-microservice/1.0.0)
+También está disponible la documentación de [Swaggger](https://app.swaggerhub.com/apis-docs/mrarjona/communication-microservice/1.0.0) del microservicio de comunicaciones
 
 ## Justificación de requisitos
 
