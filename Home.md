@@ -259,7 +259,7 @@ Como he especificado antes, aunque este requisito se ha eliminado por el profeso
 
 - La API que gestione el recurso también debe ser accesible en una dirección bien versionada -> La ruta de la API está bien versionada, especificándose en el hostname (y puerto en caso de ser en local), el texto /v1, indicando que es la primera versión de la API. Para hacer una llamada a un endpoint, habrá que seguir dicha nomenclatura, por ejemplo, /v1/materials/
 
-- Se debe tener una documentación de todas las operaciones de la API incluyendo las posibles peticiones y las respuestas recibidas -> Nuevamente, referencia a Swagger [PONER LINK]
+- Se debe tener una documentación de todas las operaciones de la API incluyendo las posibles peticiones y las respuestas recibidas -> Nuevamente, referencia a [Swagger](https://app.swaggerhub.com/apis-docs/mrarjona/learning-microservice/1.0.0) de learning y el [Swagger](https://app.swaggerhub.com/apis-docs/mrarjona/communication-microservice/1.0.0) de comunicaciones
 
 - Debe tener persistencia utilizando MongoDB u otra base de datos no SQL. -> Se utilizó MongoDB para la persistencia de datos.
 
