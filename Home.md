@@ -4,11 +4,14 @@
 
 El Microservicio de Clases y Materiales (Learning) es una herramienta integral que facilita la gestión de contenidos educativos asociados a cursos específicos. Este servicio permite a los usuarios subir, visualizar y actualizar tanto materiales como clases, brindando un control detallado sobre el contenido educativo. Con funcionalidades que van desde la obtención de información detallada sobre clases y materiales hasta la posibilidad de asociarlos a cursos existentes, este microservicio proporciona flexibilidad y eficiencia en la administración de recursos educativos, contribuyendo así a una experiencia de aprendizaje más efectiva.
 
-
 ## Nivel de acabado al que se presenta
+
 Nivel 10
 
 ## Descripción de la aplicación
+
+> [!NOTE]  
+> Puede encontrar más información de la aplicación a la aquí descrita en el documento adjuntado en la entrega con nombre "Identificación de microservicios.pdf"
 
 El microservicio Learning se encarga de gestionar la lógica de negocio relacionada con las clases y materiales asociados a un curso específico. Este servicio ofrece diversas opciones para manejar de manera eficiente y efectiva los elementos clave del aprendizaje. A continuación, se detallan las funcionalidades principales:
 
@@ -30,73 +33,47 @@ Así mismo, nuestro microservicio se beneficia de la infraestructura robusta bas
 
 Además, para la comunicación con los demás microservicios, se utiliza RabbitMQ como gestor de mensajería asíncrona, también implementado por nosotros.
 
-## Descomposición del microservicio de Learning
+## Descomposición en microservicios
 
-Este microservicio se compone de dos entidades principales:
-
-- "Material", representa un material subido en la aplicación:
-```interface IMaterial {
-    title: string // Title of the material
-    description: string // Description of the material
-    price: number // Price of the material
-    currency: 'USD' | 'EUR' // Currency of the price
-    author: string // username of the user who uploaded the material
-    purchasers: string[] // Array of usernames that have purchased the material
-    courses: string[] // Array of courses that the material belongs to
-    file: string // ID of the file in the blob-storage database
-    type: 'book' | 'article' | 'presentation' | 'exercises' // Type of the file
-}
-```
-- Clase, representa una clase de un curso determinado:
-```interface IClass {
-    title: string //Title of the class
-    description: string //Description of the class
-    order: number //If is the first class of the course, or the second...
-    file: string //ID of the file in the blob-storage database
-    courseId: string //ID of the course that the class belongs to
-    creator: string //ID of the creator of the class
-}
-```
-La estructura de nuestro código ha seguido la siguiente estructura:
-- /db/models -> Contiene los modelos anteriormente mencionados, así como otra entidad extra usada para el patron materialized view
-
-- /rabbitmq/operations.ts -> Archivo que aglutina la lógica de la mensajería asíncrona de nuestro microservicio con el exterior
-
-- /routes/ -> Archivos con los diferentes endpoints
-
-- /tests/ -> Tests implementados tanto de materiales como clases
-
-- /utils/ -> Contiene funciones necesarias usadas en la mayoría de endpoints
-
-- /terraform/ -> Contiene todos los archivos necesarios para el despliegue continuo
+> [!IMPORTANT]  
+> Puede encontrar la descomposición en microservicios en el documento adjuntado en la entrega con nombre "Identificación de microservicios.pdf"
 
 ## Customer agreement de la aplicación
-Se han subido las diferentes versiones del "customer agreement" en el repositorio documental
+
+> [!IMPORTANT]  
+> Puede encontrar el Customer Agreement de la aplicación en el documento adjuntado en la entrega con nombre "Customer_Agreement_v1.1.pdf"
+
+Si desea acceder a versiones anteriores, visite el [repositorio documental](https://github.com/fis-g4/documentation) del equipo.
 
 ## Análisis de la capacidad y justificación de costes
-Se han subido el análisis y justificacion en el repositorio documental
 
-## Descripción del API REST del microservicio 
+> [!IMPORTANT]  
+> Puede encontrar el Análisis de la capacidad y justificación de costes de la aplicación en el documento adjuntado en la entrega con nombre "CapacityAnalysis_v1_0_0.pdf"
 
-Como se menciono en el anterior apartado de descomposición del microservicio, se ha llevado la siguiente estructura.
-Cada entidad tiene sus rutas asociadas, controlando los errores, y enviando las correspondientes respuestas con los códigos de estados y el contenido apropiado.
-Para más información sobre las rutas existentes, se proporciona la documentación en [Swagger](https://app.swaggerhub.com/apis-docs/mrarjona/learning-microservice/1.0.0)
-También está disponible la documentación de [Swaggger](https://app.swaggerhub.com/apis-docs/mrarjona/communication-microservice/1.0.0) del microservicio de comunicaciones
+Si desea acceder a versiones anteriores, visite el [repositorio documental](https://github.com/fis-g4/documentation) del equipo.
+
+## Descripción del API REST del microservicio
+
+ - Puede acceder a la documentación del microservicio de learning a través del siguiente [enlace](https://app.swaggerhub.com/apis-docs/mrarjona/learning-microservice/1.0.0).
+ - Puede acceder a la documentación del microservicio de comunicación a través del siguiente [enlace](https://app.swaggerhub.com/apis-docs/mrarjona/communication-microservice/1.0.0).
 
 ## Justificación de requisitos
 
 ### Nivel hasta 5 puntos
 
-✅ Microservicio básico completamente implementado
--  El backend debe ser una API REST tal como se ha visto en clase implementando al menos los métodos 
-GET, POST, PUT y DELETE y devolviendo un conjunto de códigos de estado adecuado -> Código fuente de este repositorio
+✅ **Microservicio básico completamente implementado:**
+-  El backend debe ser una API REST tal como se ha visto en clase implementando al menos los métodos GET, POST, PUT y DELETE y devolviendo un conjunto de códigos de estado adecuado. -> Véanse los archivos de la carpeta `routes`, [classes.ts](https://github.com/fis-g4/learning-microservice/blob/main/server/routes/classes.ts) y [materials.ts](https://github.com/fis-g4/learning-microservice/blob/main/server/routes/classes.ts).
 
-- La API debe tener un mecanismo de autenticación. → Se utilizó JWT para realizar la autenticación.
+- La API debe tener un mecanismo de autenticación. -> Se utilizó JWT para realizar la autenticación, con las funciones serverless del microservicio de usuarios. Véanse las funciones utilizadas en el archivo [jwtUtils.ts](https://github.com/fis-g4/learning-microservice/blob/main/server/utils/jwtUtils.ts). 
 
-- Debe tener un frontend que permita hacer todas las operaciones de la API (este frontend puede ser individual o estar integrado con el resto de frontends). → Se utilizó un [Frontend común](https://github.com/fis-g4/frontend)
+- Debe tener un frontend que permita hacer todas las operaciones de la API (este frontend puede ser individual o estar integrado con el resto de frontends). → El equipo utilizó un Frontend común, desarrollado en el repositorio al que se accede a través el siguiente [enlace](https://github.com/fis-g4/frontend).
 
-En dicho repositorio está el frontend desplegado e integrado con todos los microservicios, aunque esa era la idea en un principio. Como se puede ver en el historial de commits, el grupo encargado de cursos y reviews y el grupo encargado de pagos (mayormente la importancia recae en el de cursos), empezaron a intentar desplegar sin éxito el domingo 21 de Enero, aún habiendo compañeros que, en reuniones pasadas con mucha antelación, ya aconsejaron hacer el despliegue cuanto antes para poder integrar el frontend correctamente. Aun con estas advertencias, "hicieron" el despliegue casi definitivo (véase "casi" pues siguieron modificando servicios de backend durante todo el día) con los servicios a usar por nosotros el martes 23 de Enero, a un día de la entrega. Sabiendo esto, y como previsiblemente no iba a estar ni el backend ni el frontend de dicho microservicio a tiempo, el Domingo 21 de Enero, teniendo nosotros el frontend a medio terminar esperando dicho despliegue para comprobar la funcionalidades, decidimos revertir cambios e intentar mostrar nuestra parte de frontend de medio estática, mockeando cursos y parte de funcionalidades de materiales debido a la necesidad que había de los servicios de cursos, en gran parte por las comunicaciones asíncronas que no habían hecho a tiempo. Solo se pudo integrar con el microservicio de usuarios que si desplegaron cuando se dijo que había que desplegar. También cabe destacar que ha habido que mockear cursos, tanto en front como he especificado, también en backend, como se puede ver en este extracto de código por ejemplo, donde era necesario la comunicación con cursos, pero al ellos no tener ni implementado dicho servicio y ni desplegado, tuvimos que mockearlos para que funcionase y poder mostrarlo:
-```router.get(
+> [!IMPORTANT]  
+> En dicho repositorio está el frontend desplegado e integrado con todos los microservicios, aunque esa era la idea en un principio. Como se puede ver en el historial de commits, el grupo encargado de cursos y reviews y el grupo encargado de pagos (mayormente la importancia recae en el de cursos), empezaron a intentar desplegar sin éxito el domingo 21 de enero, aún habiendo compañeros que, en reuniones pasadas con mucha antelación, ya aconsejaron hacer el despliegue cuanto antes para poder integrar el frontend correctamente. Aún con estas advertencias, "hicieron" el despliegue casi definitivo (véase "casi" pues siguieron modificando servicios de backend durante todo el día) con los servicios a usar por nosotros el martes 23 de enero, a un día de la entrega. Sabiendo esto, y como previsiblemente no iba a estar ni el backend ni el frontend de dicho microservicio a tiempo, el domingo 21 de enero, teniendo nosotros el frontend a medio terminar esperando dicho despliegue para comprobar la funcionalidades, decidimos revertir cambios e intentar mostrar nuestra parte de frontend de forma estática, mockeando cursos y parte de funcionalidades de materiales debido a la necesidad que había de los servicios de cursos, en gran parte por las comunicaciones asíncronas que no habían hecho a tiempo. Solo se pudo integrar con el microservicio de usuarios, que sí desplegaron en su momento. También cabe destacar que además de mocker los cursos en el frontend como se ha especificado, también lo hemos tenido que hacer en backend, como se puede ver en este extracto de código que aparece abajo. Esto fue debido a que, era necesaria la comunicación con cursos, pero al ellos no tener ni implementado ni desplegado dicho servicios, tuvimos que hacer uso de mocks para que nuestro desarrollo que funcionase y poder mostrarlo.
+
+
+```ts
+router.get(
     '/course/:courseId',
     authUser,
     async (req: Request, res: Response) => {
@@ -146,7 +123,9 @@ En dicho repositorio está el frontend desplegado e integrado con todos los micr
     }
 )
 ```
-O también por ejemplo este endpoint, encargado de enlazar un material a un curso y que así los usuarios que compren dicho curso puedan, pero no se pudo comprobar al 100% ni usarlo en nuestro frontend mockeado debido a la falta de tiempo por los problemas comentados anteriormente:
+
+El endpoint que se muestra a continuación, encargado de enlazar un material a un curso de forma que así los usuarios que compren dicho curso tengan acceso, no se pudo comprobar al 100% ni usarlo en nuestro frontend mockeado debido a la falta de tiempo por los problemas comentados anteriormente.
+
 ```
 router.post(
     '/:id/course/:courseId/associate',
@@ -186,7 +165,8 @@ router.post(
 )
 ```
 
-O también esta otra función, donde a día 22 de Enero, se preguntó si era de verdad necesária la comunicación para las reviews:
+Por mostrar otro ejemplos se muestra otro endpoint, donde a día 22 de enero, se preguntó si era de verdad necesaria la comunicación asíncrona para las reviews:
+
 ```
 router.get('/:id', authUser, async (req: Request, res: Response) => {
     try {
@@ -251,6 +231,7 @@ router.get('/:id', authUser, async (req: Request, res: Response) => {
     }
 })
 ```
+
 Por lo que, aunque ya se especificará más adelante que se realizó el extra de Vista Materializable, solo se pudo comprobar que funcionaba localmente, simulando la respuesta del microservicio de reviews, pues de manera real no se pudo nunca.
 
 - Debe estar desplegado y accesible en la nube -> Accesible desde Google Cloud [PONER LINK]
