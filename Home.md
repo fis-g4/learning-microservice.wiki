@@ -284,7 +284,7 @@ Se han implementado las siguientes características:
 
 - Usar el patrón materialized view para mantener internamente el estado de otros microservicios. -> Véase el modelo de [usuarios](https://github.com/fis-g4/learning-microservice/blob/main/server/db/models/materializedUsers.ts) definidos y el [archivo de función auxiliar](https://github.com/fis-g4/learning-microservice/blob/main/server/utils/users/materializedView.ts).
 
-- Implementar cachés o algún mecanismo para optimizar el acceso a datos de otros recursos. Véanse los ficheros donde se hace uso de redis.
+- Implementar cachés o algún mecanismo para optimizar el acceso a datos de otros recursos. Véanse los ficheros donde se hace uso de redis para almacenar las reviews que se le solicitan al microservicios de cursos para los materiales.
 
 ### Nivel hasta 9 puntos
 
