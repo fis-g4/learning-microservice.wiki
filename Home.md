@@ -326,9 +326,13 @@ Se han implementado las siguientes características:
 
 - Despliegue en Google cloud por parte del todo los equipos, utilizando Terraform para lanzar y configurar la infraestructura.
 
-##  Extensión del documento del microservicio con un análisis de límites de capacidad del customer agreement asumiendo que esto no tiene implicaciones en el precio. -> Archivo referenciado anteriormente.
+##  Extensión del documento del microservicio con un análisis de límites de capacidad del customer agreement asumiendo que esto no tiene implicaciones en el precio.
 
-##  Extensión del documento del microservicio con un estudio para determinar el coste de cada plan del customer agreeement de forma justificada en base al análisis de capacidad. -> Archivo referenciado anteriormente.
+Archivo referenciado anteriormente.
+
+##  Extensión del documento del microservicio con un estudio para determinar el coste de cada plan del customer agreeement de forma justificada en base al análisis de capacidad.
+
+Archivo referenciado anteriormente.
 
 ## Análisis de esfuerzo
 
