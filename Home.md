@@ -280,11 +280,11 @@ Por lo que, aunque ya se especificará más adelante que se realizó el extra de
 
 Se han implementado las siguientes características:
 
-- Utilizar algún otro tipo de almacenamiento de datos en cloud como Amazon S3 -> Hemos utilizado Google cloud storage con los buckets
+- Utilizar algún otro tipo de almacenamiento de datos en cloud como Amazon S3 -> Hemos utilizado Google cloud storage con los buckets para el almacenamiento de ficheros, puede verse en los archivos de los [endpoints](https://github.com/fis-g4/learning-microservice/tree/main/server/routes).
 
-- Usar el patrón materialized view para mantener internamente el estado de otros microservicios.
+- Usar el patrón materialized view para mantener internamente el estado de otros microservicios. -> Véase el modelo de [usuarios](https://github.com/fis-g4/learning-microservice/blob/main/server/db/models/materializedUsers.ts) definidos y el [archivo de función auxiliar](https://github.com/fis-g4/learning-microservice/blob/main/server/utils/users/materializedView.ts).
 
-- Implementar cachés o algún mecanismo para optimizar el acceso a datos de otros recursos. Véanse los ficheros
+- Implementar cachés o algún mecanismo para optimizar el acceso a datos de otros recursos. Véanse los ficheros donde se hace uso de redis.
 
 ### Nivel hasta 9 puntos
 
@@ -303,7 +303,7 @@ Se han implementado las siguientes características:
 
 - Implementar un frontend con rutas y navegación. Véase el repositorio de frontend del [equipo](https://github.com/fis-g4/frontend)
 
-- Implementar mecanismos de gestión de la capacidad como throttling o feature toggles. -> Se ha implementado y se puede ver en los archivos de rutas
+- Implementar mecanismos de gestión de la capacidad como throttling o feature toggles. -> Véase su uso en los distintos [endpoints](https://github.com/fis-g4/learning-microservice/tree/main/server/routes), y las funciones definidas para su uso en el archivo [storage.ts](https://github.com/fis-g4/learning-microservice/blob/main/server/utils/googleCloud/storage.ts).
 
 ✅ Al menos 3 de las características de la aplicación basada en microservicios avanzada implementados, que son:
 
@@ -332,4 +332,4 @@ Se han implementado las siguientes características:
 
 ## Análisis de esfuerzo
 
-Se uso para el conteo de horas la aplicación TrackingTime, integrada en nuestro equipo de Teams para mayor comodidad. Para dicha aplicación se uso el plan gratuito, y aunque al principio se podían generar gráficas, a fecha de 23 de Enero, parece que se pasó esa funcionalidad de pago. Para resolver este inconveniente, se ha podido compartir esta [URL pública](https://pro.trackingtime.co/doc/?id=733577&token=ah6bdpq1i2xckwfuxrx7awibdvjpyyqr2sgo1kqh60wspv77ugiwbnqrfllfpjmz) que especifica todas las horas y desglose de tareas:
+Se uso para el conteo de horas la aplicación TrackingTime, integrada en nuestro equipo de Teams para mayor comodidad. Para dicha aplicación se uso el plan gratuito, y aunque al principio se podían generar gráficas, a fecha de 24 de enero, parece que se pasó esa funcionalidad de pago. Para resolver este inconveniente, se ha podido compartir esta [URL pública](https://pro.trackingtime.co/doc/?id=734849&token=4dckhxjuzeubc98wi00903atehzz4timg9dan02me46fcwlierqedsljhol4v26z) que especifica todas las horas y el desglose de las tareas.
