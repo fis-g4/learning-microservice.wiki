@@ -234,38 +234,47 @@ router.get('/:id', authUser, async (req: Request, res: Response) => {
 
 Por lo que, aunque ya se especificará más adelante que se realizó el extra de Vista Materializable, solo se pudo comprobar que funcionaba localmente, simulando la respuesta del microservicio de reviews, pues de manera real no se pudo nunca.
 
-- Debe estar desplegado y accesible en la nube -> Accesible desde Google Cloud [PONER LINK]
+- Debe estar desplegado y accesible en la nube -> Accesible desde Google Cloud:
 
-Como he especificado antes, aunque este requisito se ha eliminado por el profesor y se ha añadido como extra, tenemos desplegado en Google Cloud nuestro microservicio junto a los demás compañeros, y es accesible desde la web, aunque no se ha podido integrar con el frontend totalmente por los problemas antes mencionados.
+    - Microservicio de learning:
+        - Clases: https://api.javiercavlop.com/v1/classes/check
+        - Materiales: https://api.javiercavlop.com/v1/materials/check
+    - Microservicio de comunicación: https://api.javiercavlop.com/v1/messages/check
 
-- La API que gestione el recurso también debe ser accesible en una dirección bien versionada -> La ruta de la API está bien versionada, especificándose en el hostname (y puerto en caso de ser en local), el texto /v1, indicando que es la primera versión de la API. Para hacer una llamada a un endpoint, habrá que seguir dicha nomenclatura, por ejemplo, /v1/materials/
+- La API que gestione el recurso también debe ser accesible en una dirección bien versionada -> La ruta de la API está bien versionada, especificándose en el hostname (y puerto en caso de ser en local), el texto /v1, indicando que es la primera versión de la API. Para hacer una llamada a un endpoint, habrá que seguir dicha nomenclatura, por ejemplo, `/v1/materials/`.
 
-- Se debe tener una documentación de todas las operaciones de la API incluyendo las posibles peticiones y las respuestas recibidas -> Nuevamente, referencia a [Swagger](https://app.swaggerhub.com/apis-docs/mrarjona/learning-microservice/1.0.0) de learning y el [Swagger](https://app.swaggerhub.com/apis-docs/mrarjona/communication-microservice/1.0.0) de comunicaciones
+- Se debe tener una documentación de todas las operaciones de la API incluyendo las posibles peticiones y las respuestas recibidas:
 
-- Debe tener persistencia utilizando MongoDB u otra base de datos no SQL. -> Se utilizó MongoDB para la persistencia de datos.
+    - Puede acceder a la documentación del microservicio de learning a través del siguiente [enlace](https://app.swaggerhub.com/apis-docs/mrarjona/learning-microservice/1.0.0).
+    - Puede acceder a la documentación del microservicio de comunicación a través del siguiente [enlace](https://app.swaggerhub.com/apis-docs/mrarjona/communication-microservice/1.0.0).
 
-- Deben validarse los datos antes de almacenarlos en la base de datos (por ejemplo, haciendo uso de mongoose). -> Se ha utilizado mongoose para la validación de los datos antes de almacenarlos. Esto, se puede ver en los modelos de las distintas entidades.
+- Debe tener persistencia utilizando MongoDB u otra base de datos no SQL. -> Se utilizó MongoDB para la persistencia de datos, véanse los archivos que contiene la carpeta [db](https://github.com/fis-g4/learning-microservice/tree/main/server/db).
 
-- Se debe utilizar gestión del código fuente y mecanismos de integración continua: o El código debe estar subido a un repositorio de Github siguiendo Github flow o El código debe compilarse y probarse automáticamente usando GitHub Actions u otro sistema de integración continua en cada commit. -> Se hace y se puede ver en el apartado Actions
+- Deben validarse los datos antes de almacenarlos en la base de datos (por ejemplo, haciendo uso de mongoose). -> Se ha utilizado mongoose para la validación de los datos antes de almacenarlos, véase en los modelos definidos en la carpeta [models](https://github.com/fis-g4/learning-microservice/tree/main/server/db/models).
 
-- Debe haber definida una imagen Docker del proyecto -> Se define el dockerfile en la carpeta Docker de este repositorio
+- Se debe utilizar gestión del código fuente y mecanismos de integración continua: o El código debe estar subido a un repositorio de Github siguiendo Github flow o El código debe compilarse y probarse automáticamente usando GitHub Actions u otro sistema de integración continua en cada commit. -> Véanse los archivos que contiene la carpeta [worflows](https://github.com/fis-g4/learning-microservice/tree/main/.github/workflows).
 
-- Debe haber pruebas de componente implementadas en Javascript para el código del backend utilizando Jest y pruebas de integración con la base de datos. -> Dichas pruebas se encuentran en la carpeta /tests
+- Debe haber definida una imagen Docker del proyecto -> Véase el archivo [Dockerfile](https://github.com/fis-g4/learning-microservice/blob/main/server/docker/Dockerfile) definido.
 
-✅ Diseño de un customer agreement para la aplicación en su conjunto con dos planes de precios que considere características funcionales y extrafuncionales. Este diseño debe contemplar el uso de SendGrid o algún otro servicio externo con un plan de precios múltiple.
+- Debe haber pruebas de componente implementadas en Javascript para el código del backend utilizando Jest y pruebas de integración con la base de datos. -> Véase la carpeta `test` para [learning](https://github.com/fis-g4/learning-microservice/tree/main/server/tests) y para [communication](https://github.com/fis-g4/communication-microservice). 
 
-✅ Documento incluido en el repositorio del microservicio (o en el wiki del repositorio en Github) por cada pareja 
+> [!IMPORTANT]  
+> A pesar de tener el archivo de autenticación de Google Cloud en los secrets de GitHub Actions, las pruebas de integración no se ejecutan correctamente en el workflow, pero sí localmente. Por esta razón está configurado para que se salten, en caso de que quiera comprobar el correcto funcionamiento solicítenos el archivo de autenticación para que puedas ejecutarlas.
 
-✅ Vídeo demonstración de la aplicación en funcionamiento.
+✅ Diseño de un customer agreement para la aplicación en su conjunto con dos planes de precios que considere características funcionales y extrafuncionales. Este diseño debe contemplar el uso de SendGrid o algún otro servicio externo con un plan de precios múltiple. -> Archivo referenciado anteriormente.
+
+✅ Documento incluido en el repositorio del microservicio (o en el wiki del repositorio en Github) por cada pareja -> Archivo referenciado anteriormente.
+
+✅ Vídeo demonstración de la aplicación en funcionamiento. -> Enlace compartido en el README.txt de la entrega.
 
 ✅ Presentación de la aplicación.
 
 ### Nivel hasta 7 puntos
 ✅ Todos los requisitos del nivel hasta 5 puntos
 
-✅ Aplicación basada en microservicios básica implementada, i.e. la interacción completa entre todos los microservicios → Esto se ha logrado con Rabbitmq, realizando mensajes asíncronos entre las distintas colas
+✅ Aplicación basada en microservicios básica implementada, i.e. la interacción completa entre todos los microservicios → Esto se ha logrado con la implementación de un [microservicio de comunicación](https://github.com/fis-g4/communication-microservice) que hace uso de RabbitMQ, permitiéndo el envío de mensajes asíncronos entre los distintas microservicios.
 
-✅ Análisis de límites de capacidad del customer agreement asumiendo que esto no tiene implicaciones en el precio.
+✅ Análisis de límites de capacidad del customer agreement asumiendo que esto no tiene implicaciones en el precio. -> Archivo referenciado anteriormente.
 
 ✅ Al menos 3 de las características del microservicio avanzado implementados.
 
@@ -275,33 +284,34 @@ Se han implementado las siguientes características:
 
 - Usar el patrón materialized view para mantener internamente el estado de otros microservicios.
 
-- Implementar cachés o algún mecanismo para optimizar el acceso a datos de otros recursos.
+- Implementar cachés o algún mecanismo para optimizar el acceso a datos de otros recursos. Véanse los ficheros
 
 ### Nivel hasta 9 puntos
 
 ✅ Todos los requisitos del nivel hasta 7 puntos
 
-✅ Un mínimo de 20 pruebas incluyendo casos positivos y negativos. → El con junto de pruebas se puede encontrar la carpeta /tests.
+✅ Un mínimo de 20 pruebas incluyendo casos positivos y negativos. -> Véase la carpeta `test` para [learning](https://github.com/fis-g4/learning-microservice/tree/main/server/tests) y para [communication](https://github.com/fis-g4/communication-microservice). 
 
 ✅ Justificación del coste de cada plan del customer agreement.
 
-✅ Tener el API REST documentado con [Swagger][PONER LINK]
+✅ Tener el API REST documentado con Swagger:
+
+ - Puede acceder a la documentación del microservicio de learning a través del siguiente [enlace](https://app.swaggerhub.com/apis-docs/mrarjona/learning-microservice/1.0.0).
+ - Puede acceder a la documentación del microservicio de comunicación a través del siguiente [enlace](https://app.swaggerhub.com/apis-docs/mrarjona/communication-microservice/1.0.0).
 
 ✅ Al menos 5 de las características del microservicio avanzado implementados, que son (aparte de las mencionadas antes):
 
-- Implementar un frontend con rutas y navegación. 
+- Implementar un frontend con rutas y navegación. Véase el repositorio de frontend del [equipo](https://github.com/fis-g4/frontend)
 
 - Implementar mecanismos de gestión de la capacidad como throttling o feature toggles. -> Se ha implementado y se puede ver en los archivos de rutas
 
 ✅ Al menos 3 de las características de la aplicación basada en microservicios avanzada implementados, que son:
 
-- Implementación de un mecanismo de autenticación homogéneo para todos los microservicios.
+- Implementación de un mecanismo de autenticación homogéneo para todos los microservicios. -> Uso de funciones _serverless_ definidas por el microservicio de usuarios.
 
-- Hacer uso de un API Gateway con funcionalidad avanzada como un mecanismo de throttling o de 
-autenticación. -> Se ha utilizado Google cloud como plataforma de despliegue
+- Hacer uso de un API Gateway con funcionalidad avanzada como un mecanismo de throttling o de  autenticación. -> Se ha utilizado Google cloud como plataforma de despliegue, haciendo uso de un _Load Balancer_.
 
-- Hacer uso de un sistema de comunicación asíncrono mediante un sistema de cola de mensajes para todos
-los microservicios. Si no es para todos, debe justificarse de forma razonada -> Se ha (hemos) implementado Rabbitmq para la mensajería asÍncrona, creando otro microservicio para ese fin.
+- Hacer uso de un sistema de comunicación asíncrono mediante un sistema de cola de mensajes para todos los microservicios. Si no es para todos, debe justificarse de forma razonada -> Hhemos implementado un microservicio que hace uso de RabbitMQ para establecer mensajería asíncrona.
 
 ### Nivel hasta 10 puntos
 
@@ -312,21 +322,14 @@ los microservicios. Si no es para todos, debe justificarse de forma razonada -> 
 
 ✅ Al menos 4 características de la aplicación basada en microservicios avanzada implementados, que son (aparte de las mencionadas antes):
 
-- Tener un frontend común que integre los frontends de cada uno de los microservicios. Cada pareja debe 
-ocuparse, al menos, de la parte específica de su microservicio en el frontend común.
+- Tener un frontend común que integre los frontends de cada uno de los microservicios. Cada pareja debe ocuparse, al menos, de la parte específica de su microservicio en el frontend común.
 
 - Despliegue en Google cloud por parte del todo los equipos, utilizando Terraform para lanzar y configurar la infraestructura.
+
+##  Extensión del documento del microservicio con un análisis de límites de capacidad del customer agreement asumiendo que esto no tiene implicaciones en el precio. -> Archivo referenciado anteriormente.
+
+##  Extensión del documento del microservicio con un estudio para determinar el coste de cada plan del customer agreeement de forma justificada en base al análisis de capacidad. -> Archivo referenciado anteriormente.
 
 ## Análisis de esfuerzo
 
 Se uso para el conteo de horas la aplicación TrackingTime, integrada en nuestro equipo de Teams para mayor comodidad. Para dicha aplicación se uso el plan gratuito, y aunque al principio se podían generar gráficas, a fecha de 23 de Enero, parece que se pasó esa funcionalidad de pago. Para resolver este inconveniente, se ha podido compartir esta [URL pública](https://pro.trackingtime.co/doc/?id=733577&token=ah6bdpq1i2xckwfuxrx7awibdvjpyyqr2sgo1kqh60wspv77ugiwbnqrfllfpjmz) que especifica todas las horas y desglose de tareas:
-
-
-##  Extensión del documento del microservicio con un análisis de límites de capacidad del customer agreement asumiendo que esto no tiene implicaciones en el precio.
-
-Se puede localizar en el [repositorio documental](https://github.com/fis-g4/documentation), en el análisis de capacidad
-
-##  Extensión del documento del microservicio con un estudio para determinar el coste de cada plan del 
-customer agreeement de forma justificada en base al análisis de capacidad. 
-
-Se puede localizar en el [repositorio documental](https://github.com/fis-g4/documentation), en el análisis de capacidad
